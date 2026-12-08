@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
       - name: Récupération du code
         uses: actions/checkout@v4
 
@@ -14,6 +15,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+          tools: phpunit
 
       - name: Installation des dépendances Composer
         run: composer install --no-interaction --prefer-dist
