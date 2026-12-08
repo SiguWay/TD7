@@ -18,5 +18,8 @@ jobs:
       - name: Installation des dépendances Composer
         run: composer install --no-interaction --prefer-dist
 
+      - name: Installer les dépendances
+        run: composer install --no-interaction --prefer-dist
+
       - name: Exécution des tests PHPUnit
         run: ./vendor/bin/phpunit
