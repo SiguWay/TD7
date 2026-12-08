@@ -1,0 +1,22 @@
+name: Tests Unitaires PHPUnit
+
+on: [push, pull_request]
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      - name: Installation de PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+
+      - name: Installation des dépendances Composer
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Exécution des tests PHPUnit
+        run: ./vendor/bin/phpunit
